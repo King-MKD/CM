@@ -426,6 +426,23 @@
   <script>
     let blocks = [];
 
+    // Load blocks from localStorage
+    function loadBlocks() {
+      const saved = localStorage.getItem('copyManagerBlocks');
+      if (saved) {
+        try {
+          blocks = JSON.parse(saved);
+        } catch (e) {
+          blocks = [];
+        }
+      }
+    }
+
+    // Save blocks to localStorage
+    function saveToStorage() {
+      localStorage.setItem('copyManagerBlocks', JSON.stringify(blocks));
+    }
+
     // Initialize destination inputs
     function initializeInputs() {
       const grid = document.getElementById('destinationsGrid');
@@ -469,6 +486,7 @@
         };
         
         blocks.unshift(block);
+        saveToStorage();
         renderBlocks();
         clearForm();
       }
@@ -485,6 +503,7 @@
     // Delete block
     function deleteBlock(id) {
       blocks = blocks.filter(block => block.id !== id);
+      saveToStorage();
       renderBlocks();
     }
 
@@ -573,7 +592,9 @@
     }
 
     // Initialize on load
+    loadBlocks();
     initializeInputs();
+    renderBlocks();
   </script>
 </body>
 </html>
